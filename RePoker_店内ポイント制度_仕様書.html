@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Re:Poker 店内ポイント制度 従業員向け仕様書</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --text-soft: #333;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --ok: #059669;
+      --ng: #dc2626;
+      --border: #94a3b8;
+      --bg-light: #f1f5f9;
+      --bg-card: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      font-size: 18px;
+      line-height: 1.9;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      background: #fff;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: bold;
+      border-bottom: 4px solid var(--accent);
+      padding-bottom: 0.75rem;
+      margin-top: 0;
+    }
+    .section {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: bold;
+      border-radius: 50%;
+      margin-right: 0.75rem;
+    }
+    h2 {
+      display: flex;
+      align-items: center;
+      font-size: 1.35rem;
+      margin: 0 0 1rem 0;
+    }
+    h3 {
+      font-size: 1.1rem;
+      margin: 1.25rem 0 0.5rem 0;
+      padding-left: 0.5rem;
+      border-left: 4px solid var(--accent);
+    }
+    .meta {
+      color: var(--text-soft);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--bg-light);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+      border-left: 5px solid var(--accent);
+    }
+    .card-ok { border-left-color: var(--ok); background: #ecfdf5; }
+    .card-ng { border-left-color: var(--ng); background: #fef2f2; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 1.05rem;
+    }
+    th, td {
+      border: 2px solid var(--border);
+      padding: 0.9rem 1.25rem;
+      text-align: left;
+    }
+    th { background: var(--accent); color: #fff; font-weight: bold; }
+    tr:nth-child(even) { background: var(--bg-light); }
+    ul { padding-left: 1.75rem; margin: 0.75rem 0; }
+    li { margin: 0.5rem 0; }
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+      flex-wrap: wrap;
+    }
+    .flow-box {
+      background: var(--bg-light);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-weight: bold;
+      text-align: center;
+    }
+    .flow-arrow {
+      font-size: 1.5rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .flow-diagram {
+      background: var(--bg-light);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+    .flow-diagram .step {
+      display: flex;
+      align-items: center;
+      margin: 0.75rem 0;
+      gap: 1rem;
+    }
+    .flow-diagram .step-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .icon-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      font-size: 1.75rem;
+      background: var(--bg-light);
+      border-radius: 12px;
+      margin-right: 0.75rem;
+    }
+    .highlight-box {
+      background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+    .big-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    .template blockquote {
+      margin: 1rem 0;
+      padding: 1.25rem;
+      background: #fefce8;
+      border-left: 6px solid #eab308;
+      font-style: normal;
+      font-size: 1.05rem;
+    }
+    .qa {
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      background: var(--bg-light);
+      border-radius: 8px;
+      border: 2px solid var(--border);
+    }
+    .qa .q {
+      font-weight: bold;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .qa .q::before { content: "Q. "; color: var(--accent); font-weight: bold; }
+    .qa .a {
+      margin-left: 0;
+      padding-left: 1.5rem;
+      border-left: 4px solid var(--ok);
+    }
+    .qa .a::before { content: "A. "; font-weight: bold; color: var(--ok); }
+    .note { font-size: 1rem; color: var(--text-soft); margin-top: 0.75rem; }
+    strong { font-weight: bold; }
+    .trouble-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .trouble-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+    }
+    .trouble-item .arrow { color: var(--accent); font-size: 1.25rem; }
+    .vis-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: var(--bg-light);
+      border-radius: 12px;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .vis-item {
+      text-align: center;
+      font-weight: bold;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .vis-item .equals {
+      display: inline-block;
+      transform: rotate(-90deg);
+      font-size: 1.25rem;
+    }
+    @media (max-width: 600px) {
+      body { font-size: 16px; padding: 1rem; }
+      .flow-row { flex-direction: column; align-items: flex-start; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+<h1>🃏 Re:Poker 店内ポイント制度 従業員向け仕様書</h1>
+
+<p class="meta">
+  <strong>作成日：</strong> 2025年2月22日　｜　
+  <strong>対象者：</strong> スタッフ・従業員　｜　
+  <strong>目的：</strong> 制度の正確な理解およびお客様への説明
+</p>
+
+<!-- ========== 1. 制度概要 ========== -->
+<section class="section">
+  <h2><span class="section-num">1</span> 制度概要</h2>
+
+  <h3>📌 制度の目的</h3>
+  <div class="card">
+    <p style="margin:0;"><strong>Re:Pokerのポイント制度の主な目的は、</strong></p>
+    <p style="margin:0.5rem 0 0 0;">プレイヤーがポーカーWebコインでリングゲームをするときの<strong>トランスファー手数料のロスを減らす</strong>ことです。</p>
+  </div>
+  <p class="note">※ モチベーション向上やスポンサー要素は補足です。主目的は手数料ロスの軽減です。</p>
+
+  <h3>📍 制度の位置づけ</h3>
+  <div class="flow-diagram">
+    <div class="flow-row">
+      <span class="icon-box">🏪</span>
+      <span>店内で付与・管理する独自ポイント</span>
+    </div>
+    <div class="flow-row">
+      <span class="icon-box">❌</span>
+      <span>法定通貨（円）との直接交換は<strong>不可</strong></span>
+    </div>
+    <div class="flow-row">
+      <span class="icon-box">✓</span>
+      <span>店内で指定されたサービス・アイテムとのみ交換可能</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2. ポイントの定義 ========== -->
+<section class="section">
+  <h2><span class="section-num">2</span> ポイントの定義</h2>
+
+  <div class="highlight-box">
+    <div class="vis-box">
+      <div class="vis-item">
+        <div class="big-number">1pt</div>
+        <span class="equals">=</span>
+        <div>1円相当</div>
+      </div>
+      <span style="font-size:2rem;">⇄</span>
+      <div class="vis-item">
+        <div class="big-number">1ドル</div>
+        <span class="equals">=</span>
+        <div>100pt</div>
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td><strong>ポイント単位</strong></td><td>1ポイント = 1円相当</td></tr>
+    <tr><td><strong>リングゲーム換算</strong></td><td>1ドル = 100ポイント</td></tr>
+    <tr><td><strong>管理場所</strong></td><td>店内（Re:Poker店舗内）</td></tr>
+    <tr><td><strong>有効期限</strong></td><td>Re:Pokerがある限りなし</td></tr>
+  </table>
+  <p class="note">※「1pt=1円相当」は換算レートです。法定通貨への直接換金は不可です。</p>
+</section>
+
+<!-- ========== 3. 取得方法 ========== -->
+<section class="section">
+  <h2><span class="section-num">3</span> 取得方法</h2>
+
+  <p><strong>ポイントを貯める方法は2通りです。</strong></p>
+
+  <div class="flow-diagram">
+    <h3 style="border:none; padding:0; margin-top:0;">方法① トーナメントのプライズ</h3>
+    <div class="flow-row">
+      <span class="icon-box">🏆</span>
+      <div>
+        <p style="margin:0;">トーナメントの賞金（プライズ）の一部または全部がポイントで付与されます。</p>
+        <p class="note" style="margin:0.5rem 0 0 0;">付与条件・付与率は各トーナメントの告知を確認してください。</p>
+      </div>
+    </div>
+
+    <h3 style="border:none; padding:0; margin-top:1.5rem;">方法② リングゲーム終了時のチップ変換</h3>
+    <div class="flow-row">
+      <span class="icon-box">🪙</span>
+      <div>
+        <p style="margin:0;">リングゲーム終了時、チップをポイントに換えられます。</p>
+        <p style="margin:0.5rem 0 0 0;"><strong>換算：1ドル = 100ポイント</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-diagram">
+    <p style="margin:0; font-weight:bold; font-size:1.1rem;">ポイント取得の流れ</p>
+    <div class="flow-row">
+      <div class="flow-box">トーナメント参加</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box">プライズ獲得</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box">ポイント付与</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-box">リングゲーム</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box">チップ保有</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box">ポイント変換</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 4. 交換ルール ========== -->
+<section class="section">
+  <h2><span class="section-num">4</span> 交換ルール</h2>
+
+  <h3>✅ 交換できるもの</h3>
+  <div class="card card-ok">
+    <table>
+      <tr><th>交換先</th><th>内容</th></tr>
+      <tr><td>ポーカーWebコイン</td><td>オンラインポーカーで使用可能なコイン</td></tr>
+      <tr><td>トーナメントチケット</td><td>店内トーナメント参加に使用するチケット</td></tr>
+      <tr><td>店内イベント参加権</td><td>Re:Poker主催のイベントへの参加権</td></tr>
+    </table>
+  </div>
+
+  <h3>❌ 交換できないもの</h3>
+  <div class="card card-ng">
+    <ul style="margin:0; font-weight:bold;">
+      <li>有料ドリンク</li>
+      <li>エントランスフィー（入場料）</li>
+      <li>航空券</li>
+      <li>宿泊補助</li>
+    </ul>
+  </div>
+
+  <h3>📋 申請方法</h3>
+  <div class="flow-diagram">
+    <div class="flow-row">
+      <span class="icon-box">📱</span>
+      <div>
+        <p style="margin:0;">Webコインまたはチケットへ変更する場合は<strong>QRコードフォーム</strong>から申請</p>
+        <p style="margin:0.5rem 0 0 0;">お客様本人がフォームに必要事項を入力して送信</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>⏱ 交換対応期間</h3>
+  <div class="highlight-box">
+    <p style="margin:0; font-size:1.15rem;"><strong>申請後 5日以内</strong> に交換対応を完了</p>
+  </div>
+
+  <h3>💰 手数料負担</h3>
+  <div class="card card-ng">
+    <p style="margin:0;"><strong>トランスファー手数料・店舗手数料はすべてプレイヤー（お客様）負担</strong></p>
+  </div>
+</section>
+
+<!-- ========== 5. 使用制限 ========== -->
+<section class="section">
+  <h2><span class="section-num">5</span> 使用制限</h2>
+
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td><strong>有効期限</strong></td><td>Re:Pokerがある限りなし</td></tr>
+    <tr><td><strong>譲渡</strong></td><td>原則不可（他人への譲渡・売却は禁止）</td></tr>
+    <tr><td><strong>払い戻し</strong></td><td>法定通貨への払い戻しは不可</td></tr>
+  </table>
+</section>
+
+<!-- ========== 6. 申請フロー ========== -->
+<section class="section">
+  <h2><span class="section-num">6</span> 申請フロー</h2>
+
+  <div class="flow-diagram">
+    <p style="margin:0 0 1rem 0; font-weight:bold; font-size:1.1rem;">【お客様】</p>
+    <div class="step"><span class="step-num">1</span> QRコードを読み取り、フォームを表示</div>
+    <div class="step"><span class="step-num">2</span> 必要事項を入力（氏名・会員ID・交換希望先・ポイント数など）</div>
+    <div class="step"><span class="step-num">3</span> フォームを送信</div>
+
+    <div style="margin:1.5rem 0; padding:0.5rem; background:#fff; text-align:center;">
+      <span class="flow-arrow" style="font-size:2rem;">↓</span>
+    </div>
+
+    <p style="margin:0 0 1rem 0; font-weight:bold; font-size:1.1rem;">【店舗】</p>
+    <div class="step"><span class="step-num">4</span> 申請内容を受信</div>
+    <div class="step"><span class="step-num">5</span> 申請内容の確認（本人確認・ポイント残高確認）</div>
+    <div class="step"><span class="step-num">6</span> 5日以内に交換処理を実施</div>
+    <div class="step"><span class="step-num">7</span> お客様へ完了連絡</div>
+  </div>
+  <p class="note">※フォームの詳細項目・確認手順は別途マニュアルを参照のこと。</p>
+</section>
+
+<!-- ========== 7. トラブル対応 ========== -->
+<section class="section">
+  <h2><span class="section-num">7</span> トラブル対応フロー</h2>
+
+  <h3>🔄 フロー図</h3>
+  <div class="flow-diagram">
+    <p style="margin:0 0 1rem 0; font-weight:bold; font-size:1.1rem;">トラブル発生</p>
+    <div style="text-align:center; margin:0.5rem 0;">↓</div>
+
+    <div class="trouble-flow">
+      <div class="trouble-item">
+        <span class="icon-box">📝</span>
+        <div style="flex:1;">
+          <strong>ポイント付与ミス / 当日の相違</strong><br>
+          付与漏れ、付与数相違、二重付与など
+        </div>
+        <span class="arrow">→</span>
+        <div class="flow-box" style="white-space:nowrap;">社員 or 店長<br>当日対応</div>
+      </div>
+      <div class="trouble-item">
+        <span class="icon-box">💻</span>
+        <div style="flex:1;">
+          <strong>システムに関するクレーム</strong>
+        </div>
+        <span class="arrow">→</span>
+        <div class="flow-box" style="white-space:nowrap;">社員が一次対応</div>
+      </div>
+      <div class="trouble-item" style="margin-left:2rem; border-style:dashed;">
+        <span class="arrow">↳</span>
+        <div>解決不可の場合</div>
+        <span class="arrow">→</span>
+        <div class="flow-box" style="white-space:nowrap;">店長 or マネージャーへ<br>エスカレーション</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. スタッフ向け説明 ========== -->
+<section class="section">
+  <h2><span class="section-num">8</span> スタッフ向け説明テンプレート（原則聞かれたら答える）</h2>
+
+  <h3>📢 制度の簡単な説明（30秒版）</h3>
+  <blockquote>「店内ポイントは、リングゲームやトーナメントで獲得できます。1ポイント＝1円相当で、1ドル＝100ポイントです。Webコインやトーナメントチケット、イベント参加権に交換できます。Re:Pokerがある限り有効期限はありません。」</blockquote>
+
+  <h3>📢 取得方法の説明</h3>
+  <blockquote>「ポイントは2通りで貯まります。1つはトーナメントのプライズ、もう1つはリングゲーム終了時にチップをポイントに換えることです。1ドルで100ポイントになります。」</blockquote>
+
+  <h3>📢 交換方法の説明</h3>
+  <blockquote>「Webコインやチケットに交換したいときは、こちらのQRコードからフォームに申請してください。申請から5日以内に対応します。手数料はお客様負担となります。」</blockquote>
+
+  <h3>📢 交換できないものの説明</h3>
+  <blockquote>「ドリンク代、エントランスフィー、航空券や宿泊の補助には使えません。Webコイン、トーナメントチケット、店内イベント参加権に限ります。」</blockquote>
+
+  <h3>📢 制限事項の説明</h3>
+  <blockquote>「Re:Pokerがある限りポイントの有効期限はありません。原則として他人への譲渡はできません。」</blockquote>
+</section>
+
+<!-- ========== 9. Q&A ========== -->
+<section class="section">
+  <h2><span class="section-num">9</span> 想定Q&A</h2>
+
+  <div class="qa">
+    <p class="q">1ポイントは何円に換算されますか？</p>
+    <p class="a">1ポイント＝1円相当です。ただし法定通貨への直接換金はできません。店内指定のサービス（Webコイン・チケット・イベント参加権）との交換のみ可能です。</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">リングゲームでいくら稼げば100ポイントになりますか？</p>
+    <p class="a">1ドル＝100ポイントです。チップ1ドル分をポイントに換えると100ポイントになります。</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">ポイントの有効期限はありますか？</p>
+    <p class="a">Re:Pokerがある限りありません。店舗が営業している間は保有できます。</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">友人にポイントを譲渡できますか？</p>
+    <p class="a">原則として譲渡はできません。</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">ドリンク代にポイントは使えますか？</p>
+    <p class="a">いいえ。有料ドリンクには使用できません。</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">エントランスフィーはポイントで払えますか？</p>
+    <p class="a">いいえ。エントランスフィーはポイントでは支払えません。</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">Webコインに交換するにはどうすればいいですか？</p>
+    <p class="a">店舗のQRコードフォームから申請してください。申請後5日以内に対応します。トランスファー手数料等はお客様負担となります。</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">付与ミスがあった場合はどうなりますか？</p>
+    <p class="a">当日の付与ミスや数値の相違は、当日の社員または店長が対応します。お近くのスタッフまでお申し付けください。</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">システムの不具合でポイントが反映されません。どうすればいいですか？</p>
+    <p class="a">まずは社員が対応いたします。社員で解決できない場合は、店長またはマネージャーがお引き継ぎします。</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">航空券や宿泊の補助にポイントは使えますか？</p>
+    <p class="a">いいえ。航空券や宿泊補助には使用できません。交換できるのはWebコイン、トーナメントチケット、店内イベント参加権のみです。</p>
+  </div>
+</section>
+
+<p style="text-align:center; margin-top:2rem; font-size:1.1rem;"><strong>以上</strong></p>
+
+</body>
+</html>
